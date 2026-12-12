@@ -18,7 +18,7 @@ The decisions that shape the rest:
   defines the abstractions but says little about deployment and nothing about groups or
   which elements a relationship may connect. Structurizr is the C4 author's own tool, so
   its rules are the closest thing to a reference.
-- **The explorer becomes StructSmith's model tree.** The middle pane stays as it is. There
+- **The explorer becomes a model tree.** The middle pane stays as it is. There
   is still no diagram canvas; that belongs to the Views module.
 - **MCP covers every capability Ruedi offers.** The MVP's "stay near ten tools" is dropped
   at the product owner's request.
@@ -42,9 +42,9 @@ diagram. The Views module needs the complete model underneath it first.
 5. Everything a person can do in the app, an agent can do over MCP, and both can be done
    over REST.
 6. The explorer shows the model as a tree a person can fold, filter and act on, modelled on
-   StructSmith's.
+   common model-tree explorers.
 7. The tests run on SQLite, MySQL and PostgreSQL.
-9. Existing workspaces keep their people and software systems unchanged.
+8. Existing workspaces keep their people and software systems unchanged.
 
 ## Non-goals
 
@@ -298,8 +298,7 @@ environments are read through `model_outline`.
 The frame, the rail and the three panes stay. The selection stays in the address:
 `?element=`, and new `?relationship=`, `?group=` and `?environment=`.
 
-**Explorer, left: StructSmith's model tree.** Taken over from
-`docs/design/structsmith-reference/14-model-tree-hover-actions.png`.
+**Explorer, left: a model tree.**
 
 ```
 ┌──────────────────────────────┐
@@ -334,8 +333,7 @@ The frame, the rail and the three panes stay. The selection stays in the address
 - Rows fold with a chevron. Each kind has its own icon. The selected row is highlighted.
 - The filter keeps a row if its name or technology matches, and keeps its ancestors.
 - On hover a row shows its actions: add (a menu of what may be created inside it), copy a
-  reference (the element's id, for pasting to an agent) and delete. StructSmith's fourth
-  action, the agent chat, is left out.
+  reference (the element's id, for pasting to an agent) and delete. An agent chat action is left out.
 - A section's `+` adds what belongs there: a person; a software system or a group; an
   external software system; a deployment environment.
 - A group is a row that holds its members. A workspace-level group shows in every section
@@ -414,7 +412,7 @@ Claude decided these. Any can change before the plan is written.
 8. **Containers and components have no `external` of their own.**
 9. **Description and technology on a relationship are optional**, with the guide asking for
    both. This follows the MVP's stance on descriptions.
-10. **The tree's first section is called People**, C4's word, where StructSmith says Actors.
+10. **The tree's first section is called People**, C4's word, not Actors.
 11. **`element_list` and `relationship_list` are added to MCP**, so an agent can read part
     of a large model. Groups and environments are read through the outline only.
 12. **The whole model is returned unpaged** by `GET /model` for the app.
@@ -424,8 +422,7 @@ Claude decided these. Any can change before the plan is written.
     review, to keep "read, change, send back" working.
 15. **The attribute `location` is now `external`, a boolean.** The product owner decided this:
     a person or software system is either outside the organisation the workspace describes or
-    not. The word "ownership" was tried and rejected, and `external` is also what C4-PlantUML and
-    StructSmith store. `internal` and `external` as words stay in the app's labels and in the
+    not. The word "ownership" was tried and rejected, and `external` is also what C4-PlantUML stores. `internal` and `external` as words stay in the app's labels and in the
     outline. The column, the API field and filter (`?external=true`), the MCP argument and the
     `?external=true` address all change; migrations `V202612061500` and `V202612061600` do it.
 
@@ -447,6 +444,4 @@ Claude decided these. Any can change before the plan is written.
   FAQ, read on 2026-12-06.
 - Structurizr DSL language reference and the cookbook pages on groups, deployment groups,
   implied relationships and deployment views, read on 2026-12-06.
-- StructSmith v1.15.5: its model tree, inspector, element and relationship contracts and
-  hierarchy rules, in the `StructSmith/` submodule and `docs/design/structsmith-reference/`.
 - `docs/superpowers/specs/2026-12-05-mvp-design.md`.

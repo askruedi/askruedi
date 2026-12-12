@@ -45,7 +45,6 @@ The [README](README.md#develop) describes the layout of the code.
 - **The backend is Kotlin**, not Java.
 - **The name** is "askRuedi" or "Ruedi", with an uppercase R. Lowercase `ruedi` is for
   technical names only.
-- `StructSmith/` is a reference submodule. Do not change it.
 
 ## Pull requests
 

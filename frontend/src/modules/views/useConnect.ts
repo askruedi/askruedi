@@ -17,7 +17,7 @@ import type { OnView } from "./useViews"
 type LineEdge = Edge<LineEdgeData>
 
 /**
- * Drawing relationships on the canvas, as StructSmith does: by dragging from a card's
+ * Drawing relationships on the canvas: by dragging from a card's
  * connection point to another card's, or from the card's menu ("Connect", then a click on
  * the target). The relationship is created through Model's own mutation, the sides are
  * stored on the view, and the new relationship is selected. Dragging an end of a selected

@@ -4,7 +4,7 @@
 
 **Goal:** The Model module holds all eight C4 element kinds, relationships, groups and deployment environments, reachable through REST, MCP and the workspace screen.
 
-**Architecture:** Every element kind stays in `model_element`, which gains parent, technology, group and deployment columns. Relationships, groups and deployment environments get a table and a service each. REST resources and MCP tools stay thin over the services. The frontend loads the whole model with one request and builds StructSmith's tree from it.
+**Architecture:** Every element kind stays in `model_element`, which gains parent, technology, group and deployment columns. Relationships, groups and deployment environments get a table and a service each. REST resources and MCP tools stay thin over the services. The frontend loads the whole model with one request and builds the model tree from it.
 
 **Tech Stack:** Kotlin on Quarkus 4.0.1, Exposed 1.6.1, Flyway, kotlinx.serialization, Quarkus MCP server 3.0.0.Alpha1; React 19, TypeScript, TanStack Query, Tailwind 4, shadcn; Vitest, Playwright.
 
