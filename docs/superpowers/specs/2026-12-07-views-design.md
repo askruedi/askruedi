@@ -13,12 +13,12 @@ The decisions that shape the rest:
 
 - **Model and Views are two places.** Model stays as it is and knows nothing about views.
   Nobody working on the model is ever "in a view". The product owner named the opposite as
-  what he dislikes most in StructSmith.
+  what he dislikes most in other tools.
 - **A view is created by smart add.** Picking "Container diagram for Online Store" puts on
   the view what C4 says belongs there, arranged automatically. Agents get the same call.
 - **A view is a snapshot that notices.** Its contents are a fixed list. When the model moves
   on, the view says what now fits and is not on it, and offers to add it.
-- **Relationships are drawn on the canvas exactly as in StructSmith.** Dragging from one card
+- **Relationships are drawn on the canvas.** Dragging from one card
   to another creates the relationship in the model. So Views may change the model, through
   Model's own services and rules; Model never changes a view.
 - **Which lines a view shows is never stored.** They follow from the model. A view stores
@@ -35,7 +35,7 @@ nothing is visualised. The request started as "show the selected element and its
 a canvas in Model's middle pane". Talking it through, the product owner turned it round:
 build Views first, as a module of its own, and leave Model alone. The canvas and stored
 positions were always meant to live there (both earlier designs say so), and it avoids
-StructSmith's blur, where every edit to the model happens inside some diagram.
+the blur where every edit to the model happens inside some diagram.
 
 ## Goals
 
@@ -104,7 +104,7 @@ StructSmith's blur, where every edit to the model happens inside some diagram.
 - **Not at all.** The strictest separation, but adding a missing relationship means leaving
   the view.
 - **A doorway:** the canvas links into Model's forms and never writes itself. Claude's pick.
-- **As StructSmith does (chosen by the product owner):** drag from one card to another and
+- **On the canvas (chosen by the product owner):** drag from one card to another and
   the relationship exists. "I want it exactly the same." The separation that matters to him
   is the other direction: working on the model must not require a view.
 
@@ -113,7 +113,7 @@ StructSmith's blur, where every edit to the model happens inside some diagram.
 - **On the server (chosen).** "Arrange this view" is something a person can do, so by
   Ruedi's ground rules an agent must be able to do it over MCP, and a view an agent creates
   must look right the first time it is opened. That needs the layout in a service.
-- **In the browser,** as StructSmith's canvas does with dagre. Views made over MCP would
+- **In the browser,** with a browser layout library such as dagre. Views made over MCP would
   have no positions until a person opens them, and agents could not arrange.
 
 The product owner left this to Claude. The engine is the Eclipse Layout Kernel (ELK), a
@@ -386,7 +386,7 @@ selected on the canvas. `?new=<kind>&scope=<id>` starts a new view.
 
 Looking and arranging:
 
-- Pan, zoom and fit; a dotted background, zoom buttons and a minimap, as in StructSmith.
+- Pan, zoom and fit; a dotted background, zoom buttons and a minimap.
 - A card shows the element's icon, name, technology, the start of its description and its
   kind, with "external" after the kind for something external. It is filled in its
   element's colours. All cards are the same size.
@@ -402,7 +402,7 @@ Looking and arranging:
   removals, and one for conflicts, which offers only Remove.
 - With no view open, the middle pane offers the four kinds to create.
 
-Connecting, as in StructSmith:
+Connecting:
 
 - Every card has a connection point on each of its four sides. Any point connects to any
   point on another card.
@@ -510,10 +510,8 @@ brand's colour only: buttons and the focus ring.
 
 `frontend/src/modules/views/` and one line in `frontend/src/shell/modules.ts`. Views imports
 from the Model module what it shows (forms, icons, kinds, the colour function, the model
-query); Model imports nothing from Views. The canvas uses `@xyflow/react`, as StructSmith
-does. Its card, frame and line components are written for Ruedi after StructSmith's, which
-is MIT-licensed; StructSmith's canvas code is not copied, because it is built around views
-that own their relationships.
+query); Model imports nothing from Views. The canvas uses `@xyflow/react`. Its card, frame and line components are written for Ruedi, because other canvas code
+is built around views that own their relationships.
 
 ### Stages
 
@@ -581,8 +579,7 @@ Claude decided these. Any can change before the plan is written.
    confirmation says how many.
 9. **The right pane in Views edits the model** with Model's own forms. Deleting an element
    stays in Model.
-10. **Delete on a line asks first.** StructSmith deletes at once and offers undo; Ruedi has
-    no undo.
+10. **Delete on a line asks first.** Ruedi has no undo.
 11. **Arrange asks first,** for the same reason.
 12. **Elements are added by hand through a picker,** not by dragging from a tree: the left
     pane of Views lists views, not the model.
@@ -600,7 +597,7 @@ Claude decided these. Any can change before the plan is written.
     left beside its own ancestor is reported as "to remove" and that cannot be dismissed.
     Settled after the builder's review. The alternatives were to have Model refuse such a
     move, which makes Model depend on views, or to take the card off silently.
-21. **React Flow is `@xyflow/react` 13,** the current release. StructSmith uses 12.
+21. **React Flow is `@xyflow/react` 13,** the current release.
 22. **The work is on the branch `views`,** cut from `master` on 2026-12-07.
 23. **The first colour scheme was replaced** by the product owner's decision of 2026-12-07.
     It used colour for two things at once: green meant "a person", while blue and amber
@@ -632,8 +629,5 @@ Claude decided these. Any can change before the plan is written.
 - c4model.com: system landscape, system context, container and component diagrams, notation.
 - Structurizr DSL language reference: views, `include`, permitted elements, implied
   relationships.
-- StructSmith v1.15.5 in the `StructSmith/` submodule: `apps/web/src/features/canvas/`
-  (canvas, cards, frames, lines, connecting), `apps/web/src/index.css` (tokens),
-  `packages/domain/src/detail-views.ts` and `implied.ts`, `packages/contracts/src/model.ts`.
 - `docs/superpowers/specs/2026-12-05-mvp-design.md` and
   `docs/superpowers/specs/2026-12-06-full-c4-model-design.md`.

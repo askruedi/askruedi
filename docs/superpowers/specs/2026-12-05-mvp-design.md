@@ -26,7 +26,7 @@ The decisions that shape everything else:
   and MCP tools.
 - **REST and MCP are two thin front doors onto the same services,** so they cannot apply
   different rules.
-- **The app at `/` is a real app on the stack StructSmith uses,** with StructSmith's
+- **The app at `/` is a real app on a modern React stack,** with a
   three-pane layout but no diagram canvas yet. Its look stays neutral until the design
   session.
 - **The unverified parts were proven while building.** The results are under "What building
@@ -91,8 +91,8 @@ These would make the MVP a failure even if it technically worked:
 - Rules that only warn. Whatever ruedi enforces, it enforces as an error. What C4 merely
   recommends, such as a description on every element, is guidance for people and agents and
   is not enforced.
-- The MCP surface mirrors REST one to one and floods an agent's context. StructSmith's tool
-  list is 82 KB for 40 tools; ruedi should stay near ten.
+- The MCP surface mirrors REST one to one and floods an agent's context. a tool
+  list of 40 tools reaches 82 KB; ruedi should stay near ten.
 
 ## Constraints found during research
 
@@ -104,8 +104,8 @@ These would make the MVP a failure even if it technically worked:
 | MCP | In the Quarkus MCP server extension, `http.enabled` and `http.root-path` are fixed at build time. The platform BOM pins extension version 2.1.0. | The runtime switch is ruedi's own code. |
 | Exposed | Current version is 1.6.1, in packages `org.jetbrains.exposed.v1.*`. Versions before 1.5.1 have a published SQL injection flaw. It manages its own transactions and has no Quarkus integration. | Pin 1.6.1 or later. Quarkus's `@Transactional` is not used. |
 | Scaffold | It is set up for Java, carries H2 and SQL Server drivers, has no SQLite driver, and includes the OIDC extensions. | See "Calls made for you to check". |
-| Frontend | StructSmith's UI is React 19, Tailwind 4, shadcn/Radix components and React Flow. | `/` uses StructSmith's stack. |
-| Licences | Exposed, Flyway, HikariCP and Quarkus are Apache-2.0. Tailwind, React Flow and StructSmith are MIT. | Nothing restricts ruedi's own licence choice. |
+| Frontend | The reference tool's UI is React 19, Tailwind 4, shadcn/Radix components and React Flow. | `/` uses that stack. |
+| Licences | Exposed, Flyway, HikariCP and Quarkus are Apache-2.0. Tailwind and React Flow are MIT. | Nothing restricts ruedi's own licence choice. |
 
 ## Approaches considered
 
@@ -161,8 +161,7 @@ ruedi/
 ├── settings.gradle.kts, gradlew        the Gradle root; its two subprojects are below
 ├── backend/     the server: one Gradle project. Quinoa builds the frontend and the backend serves it at /
 ├── frontend/    the React app (Vite, TypeScript); a Gradle subproject with no build logic of its own
-├── docs/        this design and the design references
-└── StructSmith/ git submodule, reference only
+└── docs/        this design and the design references
 ```
 
 Inside the backend, modules are packages:
@@ -292,7 +291,7 @@ and MCP:
   the current record, so the caller can retry without another read.
 - Deletes do not check the version.
 
-The version is per entity on purpose. StructSmith uses one counter per workspace, so moving
+The version is per entity on purpose. One counter per workspace is not used, so moving
 a box on a diagram conflicts with an unrelated model edit.
 
 ### How the design follows C4
@@ -340,7 +339,7 @@ The module name is part of the path, so each module owns a clear part of the API
   included and are ignored.
 - **Errors** follow RFC 9457 problem details and add a stable `code`, such as
   `validation_failed`, `not_found`, `name_taken` or `stale_version`, plus per-field messages.
-- **Unknown fields** in a request are rejected. StructSmith drops them silently, which hides
+- **Unknown fields** in a request are rejected. Dropping them silently, which hides
   typos from agents.
 - **JSON** is handled by kotlinx.serialization, as in the scaffold.
 
@@ -377,7 +376,7 @@ Quarkus platform pins.
   The guide's lists of kinds and rules are generated from the constants the code enforces.
 - Delete tools are marked as destructive.
 
-A batch operation with a dry run, which is StructSmith's best idea, belongs with
+A batch operation with a dry run, which is a good idea, belongs with
 relationships and is not in this MVP.
 
 ### Configuration
@@ -414,10 +413,10 @@ The frontend is one Vite, React and TypeScript project in `ui/`. The Quinoa exte
 it during the Gradle build, downloads its own pinned Node, and serves the result at `/` with
 client-side routing. `/api`, `/mcp` and Quarkus's own `/q` are excluded from that routing.
 
-**Stack.** The app uses what StructSmith uses, so its patterns can be borrowed and the
+**Stack.** The app uses a common modern stack, so the
 design session starts from the right base: React 19, Tailwind 4, shadcn components,
 TanStack Query for data from the server, and resizable panels for the layout. The shadcn
-components are generated with shadcn's own tool; StructSmith's are the same stock files.
+components are generated with shadcn's own tool.
 The look is the neutral shadcn default.
 
 **Screens.**
@@ -478,15 +477,13 @@ Behaviour that applies on every screen:
 
 Notes for the design session, which commit to nothing now:
 
-- StructSmith's basic components are stock shadcn and can be reused freely. Its canvas is
-  about 2,600 lines bound to StructSmith's own API, so it is a source of parts and patterns
-  and cannot be lifted whole.
-- In StructSmith an element is always created in the model and, if a diagram is open, placed
+- Basic components are stock shadcn and can be reused freely. A canvas bound to another tool's API is a source of parts and patterns and cannot be lifted whole.
+- An element is always created in the model and, if a diagram is open, placed
   on it in the same step. One element can sit on many diagrams, and relationships belong to
   the model. That matches the split between Model and Views planned here.
-- StructSmith saves each field as it is edited, with no Save button. The canvas will
+- Each field is saved as it is edited, with no Save button. The canvas will
   therefore want partial updates, which this MVP's full-record `PUT` does not yet offer.
-- StructSmith shows an INTERNAL or EXTERNAL badge on every card and groups external systems
+- Cards show an INTERNAL or EXTERNAL badge on every card and groups external systems
   separately in its element list. The `external` attribute supports the same.
 
 ### Packaging
@@ -579,7 +576,7 @@ the plan is written.
 10. **The REST list shape and the error format** described above.
 11. **`ruedi.yml` as the file name,** and the three places it is looked for.
 12. **Java 25** as the build and runtime version.
-13. **The app at `/` uses StructSmith's stack and three-pane layout,** with an overview of
+13. **The app at `/` uses a three-pane layout,** with an overview of
     cards where the canvas will later go, and explicit Save in the inspector.
 14. **`CRM` and `crm` count as the same name.** Uniqueness, search and sorting use a
     normalised copy of the name that ruedi computes.
@@ -610,8 +607,6 @@ the plan is written.
 - c4model.com: introduction, all abstraction pages and their FAQ, all diagram pages,
   notation, checklist, diagram FAQ, tooling, general FAQ, and the example diagrams for the
   system landscape and system context with their keys.
-- StructSmith v1.15.5: source in the `StructSmith/` submodule, and a running instance driven
-  through its UI and its REST API.
 - Quarkus 4.0 guides: datasource, Hibernate ORM, Flyway, configuration, REST, and the 4.0
   migration guide. Quarkiverse docs for the MCP server and Quinoa.
 - Exposed 1.6.1 documentation.

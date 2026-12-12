@@ -23,8 +23,6 @@ first-class users: everything a person can do in the UI should also be possible 
   the app that belongs to Views, `frontend/src/modules/technology/` the part that belongs
   to Technology.
 - `docs/superpowers/specs/` holds the concept; read it before changing behaviour.
-- `StructSmith/` is a git submodule kept for reference only. It is an MIT-licensed tool
-  whose UI and UX come closest to what we want. Read it for ideas; do not change it.
 
 Build and test on Java 25:
 `JAVA_HOME=~/.sdkman/candidates/java/25.0.2-open ./gradlew :backend:test`. Add `-Pdb=mysql`

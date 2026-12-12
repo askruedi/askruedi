@@ -25,7 +25,7 @@ landscape, system context, container and component. It is the second module in t
 Model knows nothing about it; it uses Model's forms, icons, kinds and queries.
 
 - **The canvas** is [React Flow](https://reactflow.dev) (`@xyflow/react`). Cards, frames and
-  lines are written for Ruedi after StructSmith's. Dragging a card saves its place when it
+  lines are written for Ruedi. Dragging a card saves its place when it
   is dropped.
 - **Smart add and the notice.** A new view is made from the form on the right and arranged
   by the server. When the model has moved on, a bar above the canvas says what now fits and
